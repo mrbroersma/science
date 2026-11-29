@@ -1,6 +1,10 @@
 // Course data — source: "8th Grade Science Plan - 2026-2027" (Google Sheet)
 // Shared by the homepage and unit pages.
 
+// WHERE WE ARE — change these two numbers to move the class forward.
+// The homepage and unit page highlight this topic as "Today".
+window.CURRENT = { unit: 2, topic: 8 };
+
 window.SUBJECTS = {
   inquiry:  { name: "Engineering & Inquiry", color: "#1565C0", dark: "#0D2B5E" },
   physical: { name: "Physical Science",      color: "#B71C1C", dark: "#8B0000" },
