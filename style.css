@@ -103,6 +103,11 @@ h2 { font-family: var(--head); color: var(--navy); font-size: 1.6rem; margin: 0 
 .mbtn.slides { background: var(--cd); color: #fff; border-color: var(--cd); }
 .mbtn.slides .sub { color: rgba(255,255,255,.75); }
 .mbtn.assign { border-color: var(--c); color: var(--c); }
+.mbtn.guide { background: var(--gold); border-color: var(--gold); color: #3A2A00; }
+.mbtn.guide .sub { color: #5C4500; }
+.mbtn.guide.off { background: #F1F3F6; border-color: var(--line); color: var(--muted); cursor: default; }
+.mbtn.guide.off .sub { color: var(--muted); }
+.mbtn.guide.off:hover { transform: none; box-shadow: none; }
 
 /* Topic rows (units with materials) */
 .topic-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }

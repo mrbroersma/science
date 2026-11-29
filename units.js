@@ -5,6 +5,11 @@
 // The homepage and unit page highlight this topic as "Today".
 window.CURRENT = { unit: 2, topic: 8 };
 
+// ACTIVITY GUIDES — the web app URL of the Science Assignments Apps Script
+// (Deploy > Manage deployments > Web app URL). Each Activity Guide button opens SCRIPT_URL + "?a=" + key.
+// Leave it '' until the script is deployed; the buttons then say "Coming soon".
+window.SCRIPT_URL = '';
+
 window.SUBJECTS = {
   inquiry:  { name: "Engineering & Inquiry", color: "#1565C0", dark: "#0D2B5E" },
   physical: { name: "Physical Science",      color: "#B71C1C", dark: "#8B0000" },
