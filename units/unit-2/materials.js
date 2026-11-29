@@ -107,3 +107,87 @@ window.TOPIC_TARGETS = {
   13: "Explain that matter is conserved in physical and chemical changes",
   14: "Review all targets"
 };
+
+// Topic pages (topic.html?t=N): what each topic is about, what students learn, and outside links.
+// Summaries follow the Unit 2 notes pages.
+window.TOPIC_INFO = {
+  1: {
+    about: "Everything around us is matter. This topic is about the properties we use to describe and identify it.",
+    learn: ["Matter is anything that has mass and takes up space, and it is made of tiny particles called atoms.",
+      "Physical properties (mass, volume, density, color, texture, melting and boiling point) can be observed without changing the substance.",
+      "Chemical properties (flammability, reactivity, rusting) only show up when a substance changes into something new.",
+      "Density = mass ÷ volume. Objects less dense than water float, and objects more dense sink."],
+    verse: "Genesis 1: God formed and filled creation with order and purpose."
+  },
+  2: {
+    about: "Scientists sort all matter into a few groups. This topic is about telling elements, compounds, and mixtures apart.",
+    learn: ["All matter is either a pure substance or a mixture.",
+      "An element is made of only one type of atom; a compound is two or more types of atoms chemically bonded in a fixed ratio.",
+      "Mixtures can be homogeneous (evenly spread) or heterogeneous (you can see the parts).",
+      "Mixtures can be separated by physical means: filtration, evaporation, distillation, magnets, chromatography, and centrifuges."],
+    verse: "Colossians 1:17: In Him all things hold together."
+  },
+  3: {
+    about: "Nobody has ever seen an atom up close, so how do we know what one looks like? This topic follows the scientists who figured it out.",
+    learn: ["Democritus (about 400 BC) first proposed tiny, indivisible particles called atomos.",
+      "Dalton (1803) said atoms are solid spheres; Thomson (1897) discovered the electron and proposed the plum pudding model.",
+      "Rutherford's gold foil experiment (1911) showed atoms are mostly empty space with a tiny, dense, positive nucleus.",
+      "Bohr (1913) placed electrons in energy levels; today's model describes an electron cloud.",
+      "Models change as scientists gather new evidence."],
+    verse: "Romans 1:20: His invisible attributes are clearly seen through what He has made."
+  },
+  4: {
+    about: "Every atom is built from the same three particles. This topic is about what they are and where they are found.",
+    learn: ["Protons (+1) and neutrons (0) are in the nucleus; electrons (−1) are in the electron cloud around it.",
+      "The number of protons decides which element an atom is.",
+      "A neutral atom has equal numbers of protons and electrons, so the charges cancel out.",
+      "Electrons are tiny compared to protons, but they decide how an atom behaves chemically."],
+    verse: "Colossians 1:16–17: All things were created through Him and for Him."
+  },
+  5: {
+    about: "The periodic table holds a lot of information in each square. This topic is about using two of its numbers to figure out what is inside an atom.",
+    learn: ["The atomic number is the number of protons, and it makes each element unique.",
+      "The mass number is protons plus neutrons, and it is always a whole number.",
+      "Neutrons = mass number − atomic number.",
+      "The atomic mass on the periodic table is a decimal because it averages an element's isotopes."],
+    links: [{ label: "PhET: Isotopes and Atomic Mass", url: "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html", note: "Build isotopes and mix them" }],
+    verse: "Psalm 111:2: Great are the works of the LORD."
+  },
+  6: {
+    about: "Atoms of the same element are not all identical. This topic is about two ways they can differ: neutrons (isotopes) and electrons (ions).",
+    learn: ["Isotopes have the same number of protons but different numbers of neutrons, so their mass numbers differ (for example, carbon-12 and carbon-13).",
+      "An ion forms when an atom gains or loses electrons. The protons never change.",
+      "Cations lost electrons and are positive (Na⁺); anions gained electrons and are negative (Cl⁻).",
+      "Ion notation shows the charge: Ca²⁺ lost 2 electrons, O²⁻ gained 2."],
+    links: [{ label: "PhET: Build an Atom", url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html", note: "Add and remove electrons to make ions" }],
+    verse: "Psalm 147:4: He determines the number of the stars and calls them each by name."
+  },
+  7: {
+    about: "The periodic table organizes all 118 elements. This topic is about how it was built and the patterns it shows.",
+    learn: ["Mendeleev (1869) arranged elements by mass, left gaps, and predicted undiscovered elements; Moseley (1913) reordered them by atomic number.",
+      "Periods are rows; groups are columns. Elements in a group share properties because they have the same number of valence electrons.",
+      "Metals are shiny and malleable, nonmetals are dull and brittle, and metalloids have properties of both.",
+      "Special groups: alkali metals (1), alkaline earth metals (2), halogens (17), and noble gases (18).",
+      "Atomic radius grows down a group and shrinks across a period."],
+    links: [{ label: "Ptable", url: "https://ptable.com/", note: "Interactive periodic table" }],
+    verse: "Psalm 111:2: Great are the works of the LORD; they are pondered by all who delight in them."
+  },
+  8: {
+    about: "Electrons aren't scattered randomly around the nucleus. This topic is about how they are arranged and why that arrangement decides how an element behaves.",
+    learn: ["Electrons are found in energy levels (shells), numbered from the nucleus out. Level 1 has the lowest energy.",
+      "The capacity rule for elements 1–20: level 1 holds 2, level 2 holds 8, level 3 holds 8. Electrons fill the lowest level first.",
+      "Valence electrons are the outermost electrons, and they are the ones involved in bonding.",
+      "A full outer level is the most stable arrangement, which is why noble gases barely react.",
+      "A Bohr diagram shows the nucleus with electrons on rings for each energy level."],
+    links: [{ label: "PhET: Build an Atom", url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html", note: "Watch electrons fill each level" },
+            { label: "Ptable", url: "https://ptable.com/", note: "Electrons tab shows each element's energy levels" }],
+    verse: "1 Corinthians 14:33: God is not a God of disorder but of peace."
+  },
+  9:  { about: "Atoms join together to form compounds. This topic is about how and why they bond." },
+  10: { about: "Some compounds form when atoms trade electrons. This topic is about modeling and naming ionic compounds." },
+  11: { about: "Other compounds form when atoms share electrons. This topic is about modeling and naming covalent compounds." },
+  12: { about: "Scientists use models to show how atoms fit together. This topic is about building and reading molecular models." },
+  13: { about: "Matter is never created or destroyed in ordinary changes. This topic is about the conservation of matter." },
+  14: { about: "A review of everything in Unit 2 to get ready for the unit assessment." },
+  15: { about: "The Unit 2 assessment." }
+};
