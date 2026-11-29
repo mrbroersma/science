@@ -1,0 +1,89 @@
+// Renders a topic page: units/unit-N/topic.html?t=8
+(function () {
+  var n = +document.body.dataset.unit;
+  var t = +(new URLSearchParams(location.search).get("t") || 0);
+  var u = window.UNITS.filter(function (x) { return x.num === n; })[0];
+  if (!u || !u.topics[t - 1]) { document.getElementById("title").textContent = "Topic not found"; return; }
+  var s = window.SUBJECTS[u.subject];
+  var M = (window.MATERIALS || {})[t] || {};
+  var I = (window.TOPIC_INFO || {})[t] || {};
+  var goal = (window.TOPIC_TARGETS || {})[t];
+  var C = window.CURRENT || {};
+  var reached = C.unit > n || (C.unit === n && t <= C.topic);
+  var name = u.topics[t - 1];
+  var isEnd = /^Unit (Review|Assessment)$/.test(name);
+
+  document.documentElement.style.setProperty("--c", s.color);
+  document.documentElement.style.setProperty("--cd", s.dark);
+  document.title = (isEnd ? name : "Topic " + t + ": " + name) + " · Unit " + n + " · 8th Grade Science";
+  document.getElementById("crumb").textContent = "← Unit " + n + ": " + u.title;
+  document.getElementById("eyebrow").textContent = "Unit " + n + " · " + (isEnd ? "Wrap-up" : "Topic " + t);
+  document.getElementById("title").textContent = name;
+  if (goal && name !== "Unit Assessment") document.getElementById("goal").textContent = "Goal: " + goal + ".";
+
+  if (I.about) document.getElementById("about").textContent = I.about;
+  else document.getElementById("about-panel").hidden = true;
+
+  if (I.learn && I.learn.length && reached) {
+    var ul = document.getElementById("learn");
+    I.learn.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    document.getElementById("learn-panel").hidden = false;
+  }
+
+  function url(id, type, copy) {
+    return "https://docs.google.com/" + (type === "slides" ? "presentation" : "document") + "/d/" + id + (copy ? "/copy" : "/edit?usp=sharing");
+  }
+  function btn(cls, icon, label, href, sub) {
+    var a = document.createElement("a");
+    a.className = "mbtn " + cls; a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span class="ic" aria-hidden="true">' + icon + '</span><span class="lb"></span><span class="sub"></span>';
+    a.querySelector(".lb").textContent = label;
+    a.querySelector(".sub").textContent = sub;
+    return a;
+  }
+  var mat = document.getElementById("materials");
+  if (reached && (M.notes || M.slides || M.guide || M.assignment || M.extras)) {
+    var wrap = document.createElement("div");
+    wrap.className = "mbtns big";
+    if (M.notes) wrap.appendChild(btn("notes", "📝", "Notes", url(M.notes, "doc", true), "Class notes (make a copy)"));
+    if (M.slides) wrap.appendChild(btn("slides", "📽", "Slideshow", url(M.slides, "slides", false), "Look back at the notes"));
+    if (M.guide && window.SCRIPT_URL) wrap.appendChild(btn("guide", "🔬", "Activity Guide", window.SCRIPT_URL + "?a=" + encodeURIComponent(M.guide), "Open my copy"));
+    if (M.assignment) wrap.appendChild(btn("assign", "✅", "Assignment", url(M.assignment, "doc", true), "Make a copy"));
+    (M.extras || []).forEach(function (x) { wrap.appendChild(btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View")); });
+    mat.appendChild(wrap);
+  } else {
+    mat.innerHTML = '<p class="tlater">Materials open when we get here.</p>';
+  }
+
+  if (I.links && I.links.length) {
+    var ll = document.getElementById("links");
+    I.links.forEach(function (x) {
+      var li = document.createElement("li");
+      var a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.label;
+      li.appendChild(a);
+      if (x.note) { var sp = document.createElement("span"); sp.textContent = " · " + x.note; li.appendChild(sp); }
+      ll.appendChild(li);
+    });
+    document.getElementById("links-panel").hidden = false;
+  }
+
+  if (I.verse && reached) {
+    var v = document.getElementById("verse");
+    v.textContent = "✝ " + I.verse;
+    v.hidden = false;
+  }
+
+  var nav = document.getElementById("nav");
+  function navLink(num, dir) {
+    var a = document.createElement("a");
+    a.className = "nav-" + dir;
+    a.href = "topic.html?t=" + num;
+    var nm = u.topics[num - 1];
+    a.innerHTML = '<span class="nav-dir"></span><span class="nav-name"></span>';
+    a.querySelector(".nav-dir").textContent = dir === "prev" ? "← Previous" : "Next →";
+    a.querySelector(".nav-name").textContent = nm;
+    return a;
+  }
+  nav.appendChild(t > 1 ? navLink(t - 1, "prev") : document.createElement("span"));
+  if (t < u.topics.length) nav.appendChild(navLink(t + 1, "next"));
+})();

@@ -76,7 +76,7 @@
 
   // Topic list
   var soon = document.getElementById("soon");
-  if (soon && hasMaterials) soon.textContent = "Missed a day? Open that topic's slideshow, get the notes, and open your activity guide.";
+  if (soon && hasMaterials) soon.textContent = "Click a topic to see what it's about and get its notes, slideshow, and activity guide.";
   var tp = document.getElementById("topics");
   tp.className = hasMaterials ? "topic-grid" : "topic-list";
   var goals = window.TOPIC_TARGETS || {};
@@ -92,33 +92,31 @@
       tp.appendChild(li);
       return;
     }
-    li.className = "tcard";
-    if (state === "now") li.id = "current-topic";   // lets the homepage "Open today's lesson" link jump here
+    li.className = "tcard-li";
+    var card = document.createElement("a");
+    card.className = "tcard";
+    card.href = "topic.html?t=" + num;
+    if (state === "now") card.id = "current-topic";   // lets the homepage "Open today's lesson" link jump here
     var label = document.createElement("span");
     label.className = "n";
     label.textContent = isEnd ? "Wrap-up" : "Topic " + num;
-    li.appendChild(label);
+    card.appendChild(label);
     var name = document.createElement("h3");
     name.className = "tname";
     name.textContent = x;
-    li.appendChild(name);
+    card.appendChild(name);
     var goal = goals[num];
     if (goal && x !== "Unit Assessment") {
       var g = document.createElement("p");
       g.className = "tgoal";
       g.textContent = goal + ".";
-      li.appendChild(g);
+      card.appendChild(g);
     }
-    if (state !== "next" && M[num]) {
-      var pills = buttons(M[num]);
-      pills.className = "mbtns pills";
-      li.appendChild(pills);
-    } else if (state === "next") {
-      var later = document.createElement("p");
-      later.className = "tlater";
-      later.textContent = "Materials open when we get here.";
-      li.appendChild(later);
-    }
+    var go = document.createElement("span");
+    go.className = "tgo";
+    go.textContent = "Open topic →";
+    card.appendChild(go);
+    li.appendChild(card);
     tp.appendChild(li);
   });
 
