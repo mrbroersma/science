@@ -5,6 +5,8 @@
 //   slides:     Google Slides ID — opens the deck (students can view, you present)
 //   notes:      Google Doc ID   — "Notes" button makes the student their own copy
 //   assignment: Google Doc ID   — "Assignment" button makes the student their own copy
+//   guide:      activity guide key from the Science Assignment Registry (u2t8). The button opens the
+//               student's own copy through the Science Assignments script.
 //   extras:     more files for that topic: { label, id, type: "doc" | "slides", copy: true/false }
 
 window.MATERIALS = {
@@ -58,9 +60,9 @@ window.MATERIALS = {
     ]
   },
   8: {
+    guide: "u2t8",
     slides: "1_Iqsm8NEB99hn0lQLg6R1mkY5S3dFgAds4vW6qRfczU",
-    notes: "1RBuAbGwSilQd6lgNTd6REi18wwmLIXTevdSml4uLPwo",
-    assignment: "1LmdZqzU4d7dJt4G46yJ12ZoS5qN-gs42BL3sSOMDYA8"
+    notes: "1RBuAbGwSilQd6lgNTd6REi18wwmLIXTevdSml4uLPwo"
   },
   9: {
     slides: "1Ri4OHupmgjx7IuZ5B7MMLyKtFfNPXfNtSQfBgxuPc6M",
