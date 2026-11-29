@@ -65,7 +65,7 @@
       if (cu && cu.topics[C.topic - 1]) {
         var nb = document.getElementById("now");
         nb.hidden = false;
-        nb.href = "units/" + cu.slug + "/#current-topic";
+        nb.href = "units/" + cu.slug + "/topic.html?t=" + C.topic;
         nb.style.setProperty("--c", S[cu.subject].color);
         nb.innerHTML = '<span class="now-tag">Today</span><span class="now-text">Unit ' + cu.num + ' · Topic ' + C.topic +
           ': <strong>' + esc(cu.topics[C.topic - 1]) + '</strong></span><span class="now-go">Open today’s lesson →</span>';
