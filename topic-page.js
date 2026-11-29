@@ -1,5 +1,4 @@
 // Renders a topic page: units/unit-N/topic.html?t=8
-// Materials show as soon as they are listed in the unit's materials.js.
 (function () {
   var n = +document.body.dataset.unit;
   var t = +(new URLSearchParams(location.search).get("t") || 0);
@@ -15,7 +14,7 @@
   document.documentElement.style.setProperty("--c", s.color);
   document.documentElement.style.setProperty("--cd", s.dark);
   document.title = (isEnd ? name : "Topic " + t + ": " + name) + " · Unit " + n + " · 8th Grade Science";
-  document.getElementById("crumb").textContent = "← Unit " + n + ": " + u.title;
+  document.getElementById("crumb-here").textContent = isEnd ? name : "Topic " + t;
   document.getElementById("eyebrow").textContent = "Unit " + n + " · " + (isEnd ? "Wrap-up" : "Topic " + t);
   document.getElementById("title").textContent = name;
   if (goal && name !== "Unit Assessment") document.getElementById("goal").textContent = "Goal: " + goal + ".";

@@ -162,3 +162,11 @@ main.home-main { padding-top: 24px; }
 .hero-home .q { margin: 0 0 10px; font-size: 18px; opacity: .95; }
 .hero-verse { margin: 0; font-size: 14px; font-style: italic; color: #F9D9A0; }
 @media (max-width: 560px) { header.top .logo img { height: 28px; } .hero-home { padding: 22px; gap: 18px; } .hero-home img { width: 190px; } }
+
+/* Unit and topic page header card (same top bar as the homepage) */
+main.sub-main { padding-top: 24px; }
+.hero-unit { background: linear-gradient(135deg, var(--cd, #0B1F44) 0%, var(--c, #1565C0) 100%); color: #fff; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; border-bottom: 5px solid var(--gold); }
+.hero-unit h1 { font-family: var(--head); font-size: clamp(26px, 4.5vw, 38px); line-height: 1.12; margin: 0 0 8px; color: #fff; }
+.hero-unit .q { margin: 0; font-size: 17px; opacity: .95; }
+.hero-unit .q:empty { display: none; }
+@media (max-width: 560px) { .hero-unit { padding: 20px; } nav.crumbs ol { font-size: 15px; } }
