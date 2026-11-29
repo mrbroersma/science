@@ -4,33 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>8th Grade Science · DeMotte Christian School</title>
-  <style>
-    :root { --navy:#0D2B5E; --blue:#1565C0; --gold:#F9A825; --bg:#F7FAFD; --text:#1a2233; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Calibri, 'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--text); }
-    header { background:var(--navy); color:#fff; padding:56px 20px 48px; border-bottom:6px solid var(--gold); }
-    .wrap { max-width:900px; margin:0 auto; }
-    h1 { font-family:Cambria, Georgia, serif; font-size:clamp(2rem,5vw,3rem); margin:0 0 8px; }
-    header p { margin:0; color:#cfe0f5; font-style:italic; }
-    main { padding:40px 20px; }
-    .note { background:#fff; border:1px solid #d6e3f3; border-left:6px solid var(--blue); border-radius:10px; padding:20px 24px; }
-    footer { text-align:center; color:#6b7a90; font-size:.9rem; padding:24px 20px 40px; }
-  </style>
+  <meta name="description" content="8th Grade Science at DeMotte Christian School — exploring God's creation through scientific inquiry.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap">
+      <p class="eyebrow">DeMotte Christian School · 2026–2027</p>
       <h1>8th Grade Science</h1>
-      <p>Exploring God's Creation Through Scientific Inquiry</p>
+      <p class="tagline">Exploring God's Creation Through Scientific Inquiry</p>
+      <p class="verse">“The heavens declare the glory of God; the skies proclaim the work of his hands.” — Psalm 19:1</p>
     </div>
   </header>
-  <main>
-    <div class="wrap">
-      <div class="note">
-        <strong>Coming soon.</strong> Course units, lessons, and resources will be posted here.
+
+  <main class="wrap">
+    <section class="year" aria-labelledby="year-h">
+      <div class="section-head">
+        <h2 id="year-h">The Year at a Glance</h2>
+        <ul class="legend" id="legend"></ul>
       </div>
-    </div>
+      <div class="timeline" id="timeline" role="list"></div>
+      <div class="timeline-scale" aria-hidden="true"><span>Week 1</span><span>Week 18</span><span>Week 36</span></div>
+    </section>
+
+    <section aria-labelledby="units-h">
+      <h2 id="units-h">Units</h2>
+      <div class="unit-grid" id="units"></div>
+    </section>
   </main>
-  <footer>DeMotte Christian School • 8th Grade Science</footer>
+
+  <footer class="site-footer">
+    <div class="wrap">DeMotte Christian School • 8th Grade Science • Aligned to the Indiana Academic Standards</div>
+  </footer>
+
+  <script src="units.js"></script>
+  <script>
+    (function () {
+      var S = window.SUBJECTS, U = window.UNITS;
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+      function weekSpan(w) { var m = w.match(/(\d+)\D+(\d+)/); return m ? (+m[2] - +m[1] + 1) : 1; }
+
+      // Legend
+      document.getElementById("legend").innerHTML = Object.keys(S).map(function (k) {
+        return '<li><span class="dot" style="background:' + S[k].color + '"></span>' + esc(S[k].name) + '</li>';
+      }).join("");
+
+      // Timeline (widths proportional to weeks)
+      document.getElementById("timeline").innerHTML = U.map(function (u) {
+        var s = S[u.subject];
+        return '<a role="listitem" class="seg" href="units/' + u.slug + '/" style="flex:' + weekSpan(u.weeks) +
+          ';background:' + s.color + '" title="Unit ' + u.num + ': ' + esc(u.title) + ' (' + u.weeks + ')">' +
+          '<span>U' + u.num + '</span></a>';
+      }).join("");
+
+      // Unit cards
+      document.getElementById("units").innerHTML = U.map(function (u) {
+        var s = S[u.subject];
+        var faith = u.targets[u.targets.length - 1];
+        var lessons = u.topics.length;
+        return '<a class="unit-card" href="units/' + u.slug + '/" style="--c:' + s.color + ';--cd:' + s.dark + '">' +
+          '<div class="card-top">' +
+            '<span class="unit-num">Unit ' + u.num + '</span>' +
+            '<span class="subject">' + esc(s.name) + '</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<h3>' + esc(u.title) + '</h3>' +
+            '<p class="meta">' + u.weeks + ' · ' + lessons + ' topics</p>' +
+            '<p class="faith"><span aria-hidden="true">✝</span> ' + esc(faith) + '</p>' +
+            '<ul class="chips">' + u.standards.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
+            '<span class="open">Open unit <span aria-hidden="true">→</span></span>' +
+          '</div>' +
+        '</a>';
+      }).join("");
+    })();
+  </script>
 </body>
 </html>
