@@ -1,4 +1,5 @@
 // Renders a topic page: units/unit-N/topic.html?t=8
+// Materials show as soon as they are listed in the unit's materials.js.
 (function () {
   var n = +document.body.dataset.unit;
   var t = +(new URLSearchParams(location.search).get("t") || 0);
@@ -8,8 +9,6 @@
   var M = (window.MATERIALS || {})[t] || {};
   var I = (window.TOPIC_INFO || {})[t] || {};
   var goal = (window.TOPIC_TARGETS || {})[t];
-  var C = window.CURRENT || {};
-  var reached = C.unit > n || (C.unit === n && t <= C.topic);
   var name = u.topics[t - 1];
   var isEnd = /^Unit (Review|Assessment)$/.test(name);
 
@@ -24,7 +23,7 @@
   if (I.about) document.getElementById("about").textContent = I.about;
   else document.getElementById("about-panel").hidden = true;
 
-  if (I.learn && I.learn.length && reached) {
+  if (I.learn && I.learn.length) {
     var ul = document.getElementById("learn");
     I.learn.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
     document.getElementById("learn-panel").hidden = false;
@@ -42,7 +41,7 @@
     return a;
   }
   var mat = document.getElementById("materials");
-  if (reached && (M.notes || M.slides || M.guide || M.assignment || M.extras)) {
+  if (M.notes || M.slides || M.guide || M.assignment || M.extras) {
     var wrap = document.createElement("div");
     wrap.className = "mbtns big";
     if (M.notes) wrap.appendChild(btn("notes", "📝", "Notes", url(M.notes, "doc", true), "Class notes (make a copy)"));
@@ -52,7 +51,7 @@
     (M.extras || []).forEach(function (x) { wrap.appendChild(btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View")); });
     mat.appendChild(wrap);
   } else {
-    mat.innerHTML = '<p class="tlater">Materials open when we get here.</p>';
+    mat.innerHTML = '<p class="tlater">Materials will be posted here.</p>';
   }
 
   if (I.links && I.links.length) {
@@ -67,7 +66,7 @@
     document.getElementById("links-panel").hidden = false;
   }
 
-  if (I.verse && reached) {
+  if (I.verse) {
     var v = document.getElementById("verse");
     v.textContent = "✝ " + I.verse;
     v.hidden = false;
