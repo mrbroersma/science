@@ -57,8 +57,6 @@
           '<span>U' + u.num + '</span></a>';
       }).join("");
 
-      var C = window.CURRENT;
-
       // Unit cards
       document.getElementById("units").innerHTML = U.map(function (u) {
         var s = S[u.subject];
@@ -66,7 +64,7 @@
         var lessons = u.topics.length;
         return '<a class="unit-card" href="units/' + u.slug + '/" style="--c:' + s.color + ';--cd:' + s.dark + '">' +
           '<div class="card-top">' +
-            '<span class="unit-num">Unit ' + u.num + (C && C.unit === u.num ? ' <span class="here">● Now</span>' : '') + '</span>' +
+            '<span class="unit-num">Unit ' + u.num + '</span>' +
             '<span class="subject">' + esc(s.name) + '</span>' +
           '</div>' +
           '<div class="card-body">' +
