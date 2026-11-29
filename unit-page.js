@@ -40,8 +40,19 @@
   function buttons(m) {
     var wrap = document.createElement("div");
     wrap.className = "mbtns";
-    if (m.slides) wrap.appendChild(btn("slides", "📽", "Slides", url(m.slides, "slides", false), "View"));
-    if (m.notes) wrap.appendChild(btn("notes", "📝", "Notes", url(m.notes, "doc", true), "Make a copy"));
+    if (m.notes) wrap.appendChild(btn("notes", "📝", "Notes", url(m.notes, "doc", true), "Class notes"));
+    if (m.slides) wrap.appendChild(btn("slides", "📽", "Slideshow", url(m.slides, "slides", false), "Look back"));
+    if (m.guide) {
+      if (window.SCRIPT_URL) {
+        wrap.appendChild(btn("guide", "🔬", "Activity Guide", window.SCRIPT_URL + "?a=" + encodeURIComponent(m.guide), "Open my copy"));
+      } else {
+        var soonBtn = btn("guide off", "🔬", "Activity Guide", "#", "Coming soon");
+        soonBtn.removeAttribute("target");
+        soonBtn.setAttribute("aria-disabled", "true");
+        soonBtn.addEventListener("click", function (e) { e.preventDefault(); });
+        wrap.appendChild(soonBtn);
+      }
+    }
     if (m.assignment) wrap.appendChild(btn("assign", "✅", "Assignment", url(m.assignment, "doc", true), "Make a copy"));
     (m.extras || []).forEach(function (x) {
       wrap.appendChild(btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View"));
@@ -65,7 +76,7 @@
 
   // Topic list
   var soon = document.getElementById("soon");
-  if (soon && hasMaterials) soon.textContent = "Missed a day? Open that topic's slides and make your own copy of the notes and assignment.";
+  if (soon && hasMaterials) soon.textContent = "Missed a day? Open that topic's slideshow, get the notes, and open your activity guide.";
   var tp = document.getElementById("topics");
   tp.className = hasMaterials ? "topic-rows" : "topic-list";
   u.topics.forEach(function (x, i) {
