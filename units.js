@@ -8,7 +8,7 @@ window.CURRENT = { unit: 2, topic: 8 };
 // ACTIVITY GUIDES — the web app URL of the Science Assignments Apps Script
 // (Deploy > Manage deployments > Web app URL). Each Activity Guide button opens SCRIPT_URL + "?a=" + key.
 // Leave it '' until the script is deployed; the buttons then say "Coming soon".
-window.SCRIPT_URL = '';
+window.SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbwYmyL8VY6sXjPxQB0F2OoJ39diAmjGoG86N9KsKs2f9-UTX6y47yffadK0y_T2y8p4/exec';
 
 window.SUBJECTS = {
   inquiry:  { name: "Engineering & Inquiry", color: "#1565C0", dark: "#0D2B5E" },
