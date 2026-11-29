@@ -61,7 +61,7 @@ window.MATERIALS = {
   },
   8: {
     guide: "u2t8",
-    slides: "1_Iqsm8NEB99hn0lQLg6R1mkY5S3dFgAds4vW6qRfczU",
+    slides: "13u-X3m0_wRnS-fTdC5RxiLnIVVZmpIxzqYpCnfj2rr0",
     notes: "1RBuAbGwSilQd6lgNTd6REi18wwmLIXTevdSml4uLPwo"
   },
   9: {
