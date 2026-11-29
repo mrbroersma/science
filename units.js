@@ -1,10 +1,6 @@
 // Course data — source: "8th Grade Science Plan - 2026-2027" (Google Sheet)
 // Shared by the homepage and unit pages.
 
-// WHERE WE ARE — change these two numbers to move the class forward.
-// The homepage and unit page highlight this topic as "Today".
-window.CURRENT = { unit: 2, topic: 8 };
-
 // ACTIVITY GUIDES — the web app URL of the Science Assignments Apps Script
 // (Deploy > Manage deployments > Web app URL). Each Activity Guide button opens SCRIPT_URL + "?a=" + key.
 // Leave it '' until the script is deployed; the buttons then say "Coming soon".

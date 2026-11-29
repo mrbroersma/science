@@ -8,6 +8,7 @@
 //   guide:      activity guide key from the Science Assignment Registry (u2t8). The button opens the
 //               student's own copy through the Science Assignments script.
 //   extras:     more files for that topic: { label, id, type: "doc" | "slides", copy: true/false }
+// A topic's materials show on its page as soon as they are listed here.
 
 window.MATERIALS = {
   1: {
@@ -63,7 +64,12 @@ window.MATERIALS = {
     guide: "u2t8",
     slides: "13u-X3m0_wRnS-fTdC5RxiLnIVVZmpIxzqYpCnfj2rr0",
     notes: "1RBuAbGwSilQd6lgNTd6REi18wwmLIXTevdSml4uLPwo"
-  },
+  }
+};
+
+// Older files for topics not rebuilt yet. Not shown on the site; move a topic up into MATERIALS
+// when its new materials are ready and it will appear automatically.
+window.MATERIALS_LATER = {
   9: {
     slides: "1Ri4OHupmgjx7IuZ5B7MMLyKtFfNPXfNtSQfBgxuPc6M",
     notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo",
