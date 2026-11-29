@@ -78,33 +78,48 @@
   var soon = document.getElementById("soon");
   if (soon && hasMaterials) soon.textContent = "Missed a day? Open that topic's slideshow, get the notes, and open your activity guide.";
   var tp = document.getElementById("topics");
-  tp.className = hasMaterials ? "topic-rows" : "topic-list";
+  tp.className = hasMaterials ? "topic-grid" : "topic-list";
+  var goals = window.TOPIC_TARGETS || {};
   u.topics.forEach(function (x, i) {
     var num = i + 1;
     var isEnd = /^Unit (Review|Assessment)$/.test(x);
     var state = num < cur ? "done" : (num === cur ? "now" : "next");
     var li = document.createElement("li");
-    li.className = hasMaterials ? "trow " + state : "";
-    var head = document.createElement("div");
-    head.className = "thead";
+    if (!hasMaterials) {
+      li.innerHTML = '<span class="n"></span>';
+      li.firstChild.textContent = isEnd ? "Wrap-up" : "Topic " + num;
+      li.appendChild(document.createTextNode(x));
+      tp.appendChild(li);
+      return;
+    }
+    li.className = "tcard";
+    if (state === "now") li.id = "current-topic";   // lets the homepage "Open today's lesson" link jump here
     var label = document.createElement("span");
     label.className = "n";
     label.textContent = isEnd ? "Wrap-up" : "Topic " + num;
-    var name = document.createElement("span");
+    li.appendChild(label);
+    var name = document.createElement("h3");
     name.className = "tname";
     name.textContent = x;
-    head.appendChild(label); head.appendChild(name);
-    if (hasMaterials) {
-      var badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = state === "done" ? "✓ Done" : state === "now" ? "Today" : "Coming up";
-      head.appendChild(badge);
+    li.appendChild(name);
+    var goal = goals[num];
+    if (goal && x !== "Unit Assessment") {
+      var g = document.createElement("p");
+      g.className = "tgoal";
+      g.textContent = goal + ".";
+      li.appendChild(g);
     }
-    li.appendChild(head);
-    if (hasMaterials && state !== "next" && M[num]) li.appendChild(buttons(M[num]));
+    if (state !== "next" && M[num]) {
+      var pills = buttons(M[num]);
+      pills.className = "mbtns pills";
+      li.appendChild(pills);
+    } else if (state === "next") {
+      var later = document.createElement("p");
+      later.className = "tlater";
+      later.textContent = "Materials open when we get here.";
+      li.appendChild(later);
+    }
     tp.appendChild(li);
   });
 
-  var nowRow = tp.querySelector(".trow.now");
-  if (nowRow) nowRow.id = "current-topic";
 })();

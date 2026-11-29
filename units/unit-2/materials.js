@@ -25,7 +25,7 @@ window.MATERIALS = {
     notes: "1vNUat8wptB_BD76rbNSp3mCCw_xinZVLp6dVHyRHFcs",
     assignment: "1FhxeMeJMQBogk4iBR9_piV69SgqrlcsNUwHBWc85m4o",
     extras: [
-      { label: "Atomic Theory Interview Poster", id: "1qpzeVvai8y24rE5VUpBzPUgZKs6gtgg7aKYyn-MrSks", type: "doc", copy: true }
+      { label: "Interview Poster", id: "1qpzeVvai8y24rE5VUpBzPUgZKs6gtgg7aKYyn-MrSks", type: "doc", copy: true }
     ]
   },
   4: {
@@ -46,8 +46,8 @@ window.MATERIALS = {
     notes: "1_ZBb00BUMJaFLoKRyHApc8FdOyhgfZvBzZDyOjfnU3M",
     assignment: "1MKdEH18aCjlfQ08Uk8fYz9ETYboR08Is1zPVTTmfAYI",
     extras: [
-      { label: "PhET Build an Atom: Ions", id: "1cv1_QL1hpNKQLbE5rAVWtGHCGqfN7wSB3QpJs7DpODA", type: "doc", copy: true },
-      { label: "PhET Isotopes & Atomic Mass", id: "1gBYZXWw00VfeBDA2UF4aWRC1wW_W5_WFLIX2ad_AdX8", type: "doc", copy: true }
+      { label: "PhET: Ions", id: "1cv1_QL1hpNKQLbE5rAVWtGHCGqfN7wSB3QpJs7DpODA", type: "doc", copy: true },
+      { label: "PhET: Isotopes", id: "1gBYZXWw00VfeBDA2UF4aWRC1wW_W5_WFLIX2ad_AdX8", type: "doc", copy: true }
     ]
   },
   7: {
@@ -55,8 +55,8 @@ window.MATERIALS = {
     notes: "1gUufJUxirXwjsfCC3KbdtqzXrORR3S3LVKA8M-eW-rA",
     assignment: "15LnQtjIpD4ouV1ewtCjozfNGlNcQj3gACzcvEqv8e8U",
     extras: [
-      { label: "Periodic Table Practice (Form B)", id: "1JN8aFCZ-9mJoRQ3rwc_FvF6zYd7q-KUvPLsrWRxptK8", type: "doc", copy: true },
-      { label: "Quest Review Guide: Topics 1–7", id: "1Vp0OYlfKf224PrgaoocMG3cShFLiWmXf05XVgcwnPXA", type: "doc", copy: true }
+      { label: "Practice (Form B)", id: "1JN8aFCZ-9mJoRQ3rwc_FvF6zYd7q-KUvPLsrWRxptK8", type: "doc", copy: true },
+      { label: "Quest Review Guide", id: "1Vp0OYlfKf224PrgaoocMG3cShFLiWmXf05XVgcwnPXA", type: "doc", copy: true }
     ]
   },
   8: {
