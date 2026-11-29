@@ -64,17 +64,17 @@ window.MATERIALS = {
     guide: "u2t8",
     slides: "13u-X3m0_wRnS-fTdC5RxiLnIVVZmpIxzqYpCnfj2rr0",
     notes: "1RBuAbGwSilQd6lgNTd6REi18wwmLIXTevdSml4uLPwo"
+  },
+  9: {
+    guide: "u2t9",
+    slides: "17-ErgdTG97AC-GtwScFjwCNRs7kMbebUdeymDqk53jI",
+    notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo"
   }
 };
 
 // Older files for topics not rebuilt yet. Not shown on the site; move a topic up into MATERIALS
 // when its new materials are ready and it will appear automatically.
 window.MATERIALS_LATER = {
-  9: {
-    slides: "1Ri4OHupmgjx7IuZ5B7MMLyKtFfNPXfNtSQfBgxuPc6M",
-    notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo",
-    assignment: "15wP949y3sj-vsVAi5DuJmFrYKa1ODtP4JYxQ76PvKIM"
-  },
   10: {
     slides: "1KXrZKOf3agYN2_XRiSiLL-bxkON9MGmWk4SdTOhNmxg",
     notes: "1QHjcW5qTUnYZ1rGbIOrhkc57wOXi39DVyOkhpGmDrsw",
@@ -189,7 +189,17 @@ window.TOPIC_INFO = {
             { label: "Ptable", url: "https://ptable.com/", note: "Electrons tab shows each element's energy levels" }],
     verse: "1 Corinthians 14:33: God is not a God of disorder but of peace."
   },
-  9:  { about: "Atoms join together to form compounds. This topic is about how and why they bond." },
+  9: {
+    about: "Atoms that aren't stable on their own join together to form compounds. This topic is about why atoms bond and the three ways they do it.",
+    learn: ["Octet rule: atoms are most stable with 8 electrons in their outer level, like the noble gases (hydrogen and helium are full at 2).",
+      "Atoms reach that by gaining, losing, or sharing electrons. Metals tend to lose electrons; nonmetals tend to gain or share them.",
+      "Ionic bond: electrons are transferred from a metal to a nonmetal. Ionic compounds have high melting points and form crystals (NaCl).",
+      "Covalent bond: two nonmetals share electrons and form molecules, often gases or liquids (H₂O, CO₂).",
+      "Metallic bond: metal atoms share a \"sea of electrons,\" which is why metals conduct electricity.",
+      "Predict the bond: metal + nonmetal = ionic, nonmetal + nonmetal = covalent, metal + metal = metallic."],
+    links: [{ label: "Ptable", url: "https://ptable.com/", note: "Check whether an element is a metal or nonmetal" }],
+    verse: "Colossians 1:17: He is before all things, and in him all things hold together."
+  },
   10: { about: "Some compounds form when atoms trade electrons. This topic is about modeling and naming ionic compounds." },
   11: { about: "Other compounds form when atoms share electrons. This topic is about modeling and naming covalent compounds." },
   12: { about: "Scientists use models to show how atoms fit together. This topic is about building and reading molecular models." },
