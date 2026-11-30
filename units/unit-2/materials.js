@@ -114,7 +114,8 @@ window.TOPIC_TARGETS = {
   14: "Review all targets"
 };
 
-// Topic pages (topic.html?t=N): what each topic is about, what students learn, and outside links.
+// Topic pages (topic.html?t=N): what each topic is about, what students learn, key words, and outside links.
+// vocab: [term, definition] pairs from the notes page's Vocabulary Review.
 // Summaries follow the Unit 2 notes pages.
 window.TOPIC_INFO = {
   1: {
@@ -123,6 +124,11 @@ window.TOPIC_INFO = {
       "Physical properties (mass, volume, density, color, texture, melting and boiling point) can be observed without changing the substance.",
       "Chemical properties (flammability, reactivity, rusting) only show up when a substance changes into something new.",
       "Density = mass ÷ volume. Objects less dense than water float, and objects more dense sink."],
+    vocab: [["Matter", "Anything that has mass and takes up space"],
+            ["Density", "Mass per unit volume (mass ÷ volume)"],
+            ["Physical property", "A property you can observe or measure without changing the substance"],
+            ["Chemical property", "Describes how a substance reacts to form something new"],
+            ["Flammability", "The ability of a substance to catch fire"]],
     verse: "Genesis 1: God formed and filled creation with order and purpose."
   },
   2: {
@@ -131,6 +137,12 @@ window.TOPIC_INFO = {
       "An element is made of only one type of atom; a compound is two or more types of atoms chemically bonded in a fixed ratio.",
       "Mixtures can be homogeneous (evenly spread) or heterogeneous (you can see the parts).",
       "Mixtures can be separated by physical means: filtration, evaporation, distillation, magnets, chromatography, and centrifuges."],
+    vocab: [["Pure substance", "Matter with uniform, definite composition throughout"],
+            ["Element", "A pure substance made of only one type of atom"],
+            ["Compound", "Two or more types of atoms chemically bonded in a fixed ratio"],
+            ["Mixture", "Two or more substances physically combined"],
+            ["Homogeneous", "Evenly distributed throughout; looks the same everywhere"],
+            ["Heterogeneous", "Not evenly distributed; you can see the different parts"]],
     verse: "Colossians 1:17: In Him all things hold together."
   },
   3: {
@@ -140,6 +152,11 @@ window.TOPIC_INFO = {
       "Rutherford's gold foil experiment (1911) showed atoms are mostly empty space with a tiny, dense, positive nucleus.",
       "Bohr (1913) placed electrons in energy levels; today's model describes an electron cloud.",
       "Models change as scientists gather new evidence."],
+    vocab: [["Atom", "The basic unit of matter, once thought to be indivisible"],
+            ["Electron", "A tiny, negatively charged particle in an atom"],
+            ["Nucleus", "The dense, positively charged center of an atom"],
+            ["Gold foil experiment", "Rutherford's test that revealed the atom's dense nucleus"],
+            ["Electron cloud", "A region describing where an electron is likely to be found"]],
     verse: "Romans 1:20: His invisible attributes are clearly seen through what He has made."
   },
   4: {
@@ -148,6 +165,11 @@ window.TOPIC_INFO = {
       "The number of protons decides which element an atom is.",
       "A neutral atom has equal numbers of protons and electrons, so the charges cancel out.",
       "Electrons are tiny compared to protons, but they decide how an atom behaves chemically."],
+    vocab: [["Proton", "A positively charged particle found in the nucleus"],
+            ["Neutron", "A neutral particle found in the nucleus"],
+            ["Electron", "A negatively charged particle found in the electron cloud"],
+            ["Nucleus", "The dense center of an atom containing protons and neutrons"],
+            ["Electron cloud", "The region surrounding the nucleus where electrons are found"]],
     verse: "Colossians 1:16–17: All things were created through Him and for Him."
   },
   5: {
@@ -158,6 +180,11 @@ window.TOPIC_INFO = {
       "The atomic mass on the periodic table is a decimal because it averages an element's isotopes."],
     links: [{ label: "PhET: Isotopes and Atomic Mass", url: "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html", note: "Build isotopes and mix them" },
             { label: "Ptable", url: "https://ptable.com/", note: "Periodic table for Element Detective" }],
+    vocab: [["Atomic number", "The number of protons in an atom"],
+            ["Mass number", "The total number of protons and neutrons in an atom"],
+            ["Atomic mass", "The weighted average mass of all isotopes of an element"],
+            ["Neutrons", "Mass number minus atomic number"],
+            ["Periodic Table", "Organizes all known elements by atomic number"]],
     verse: "Psalm 111:2: Great are the works of the LORD."
   },
   6: {
@@ -168,6 +195,11 @@ window.TOPIC_INFO = {
       "Ion notation shows the charge: Ca²⁺ lost 2 electrons, O²⁻ gained 2."],
     links: [{ label: "PhET: Build an Atom", url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html", note: "For the PhET: Ions worksheet" },
             { label: "PhET: Isotopes and Atomic Mass", url: "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html", note: "For the PhET: Isotopes worksheet" }],
+    vocab: [["Isotope", "Atoms of the same element with different numbers of neutrons"],
+            ["Ion", "An atom that has gained or lost electrons, creating a charge"],
+            ["Cation", "A positively charged ion (lost electrons)"],
+            ["Anion", "A negatively charged ion (gained electrons)"],
+            ["Average atomic mass", "The weighted average mass of all naturally occurring isotopes"]],
     verse: "Psalm 147:4: He determines the number of the stars and calls them each by name."
   },
   7: {
@@ -178,6 +210,12 @@ window.TOPIC_INFO = {
       "Special groups: alkali metals (1), alkaline earth metals (2), halogens (17), and noble gases (18).",
       "Atomic radius grows down a group and shrinks across a period."],
     links: [{ label: "Ptable", url: "https://ptable.com/", note: "Interactive periodic table" }],
+    vocab: [["Period", "A horizontal row on the Periodic Table"],
+            ["Group", "A vertical column on the Periodic Table"],
+            ["Metalloid", "An element with properties of both metals and nonmetals"],
+            ["Alkali metals", "Group 1 elements (except hydrogen), highly reactive metals"],
+            ["Halogens", "Group 17 elements"],
+            ["Noble gases", "Group 18 elements, mostly unreactive"]],
     verse: "Psalm 111:2: Great are the works of the LORD; they are pondered by all who delight in them."
   },
   8: {
@@ -189,6 +227,11 @@ window.TOPIC_INFO = {
       "A Bohr diagram shows the nucleus with electrons on rings for each energy level."],
     links: [{ label: "PhET: Build an Atom", url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html", note: "Watch electrons fill each level" },
             { label: "Ptable", url: "https://ptable.com/", note: "Electrons tab shows each element's energy levels" }],
+    vocab: [["Energy level (shell)", "A region around the nucleus where electrons are likely found"],
+            ["Valence electrons", "The outermost electrons of an atom, involved in bonding"],
+            ["Bohr diagram", "A diagram showing electrons arranged in rings around the nucleus"],
+            ["Stability", "The most stable electron arrangement (full outer level)"],
+            ["Noble gas", "An element with a full outer energy level, rarely reactive"]],
     verse: "1 Corinthians 14:33: God is not a God of disorder but of peace."
   },
   9: {
@@ -200,6 +243,11 @@ window.TOPIC_INFO = {
       "Metallic bond: metal atoms share a \"sea of electrons,\" which is why metals conduct electricity.",
       "Predict the bond: metal + nonmetal = ionic, nonmetal + nonmetal = covalent, metal + metal = metallic."],
     links: [{ label: "Ptable", url: "https://ptable.com/", note: "Check whether an element is a metal or nonmetal" }],
+    vocab: [["Octet rule", "Atoms are most stable with 8 electrons in their outer energy level"],
+            ["Ionic bond", "A bond formed when electrons are transferred from a metal to a nonmetal"],
+            ["Covalent bond", "A bond formed when two nonmetals share electrons"],
+            ["Molecule", "A discrete unit formed by covalent bonding"],
+            ["Metallic bond", "Metal atoms sharing a \"sea of electrons\" that move freely"]],
     verse: "Colossians 1:17: He is before all things, and in him all things hold together."
   },
   10: {
@@ -210,6 +258,11 @@ window.TOPIC_INFO = {
       "Polyatomic ions are groups of bonded atoms with one charge, like nitrate (NO₃⁻), sulfate (SO₄²⁻), and phosphate (PO₄³⁻).",
       "Properties: high melting points, hard and brittle, and they conduct electricity when dissolved in water but not as solids."],
     links: [{ label: "Ptable", url: "https://ptable.com/", note: "Find metals, nonmetals, and common ion charges" }],
+    vocab: [["Crystal lattice", "A repeating 3D pattern of ions in an ionic compound"],
+            ["Criss-cross method", "A technique for writing ionic formulas using ion charges"],
+            ["Polyatomic ion", "A group of bonded atoms that acts as a single charged unit"],
+            ["Brittle", "A property where a solid shatters rather than bends"],
+            ["Conductivity", "The ability of dissolved ionic compounds to carry electric current"]],
     verse: "Revelation 4:11: You are worthy, our Lord and God, to receive glory and honor and power, for you created all things."
   },
   11: { about: "Other compounds form when atoms share electrons. This topic is about modeling and naming covalent compounds." },

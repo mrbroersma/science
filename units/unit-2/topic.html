@@ -6,6 +6,13 @@
   <title>Topic · Unit 2 · 8th Grade Science</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    /* Key words */
+    .vocab { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .vocab div { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--blue)); border-radius: 8px; padding: 10px 14px; }
+    .vocab dt { font-family: var(--head); font-weight: 700; color: var(--cd, var(--navy)); font-size: 1.05rem; }
+    .vocab dd { margin: 2px 0 0; font-size: .95rem; color: #3A475C; line-height: 1.4; }
+  </style>
 </head>
 <body data-unit="2">
   <header class="top">
@@ -27,6 +34,10 @@
     <section class="panel" id="learn-panel" hidden>
       <h2>What we learn</h2>
       <ul class="learn" id="learn"></ul>
+    </section>
+    <section class="panel" id="vocab-panel" hidden>
+      <h2>Key words</h2>
+      <dl class="vocab" id="vocab"></dl>
     </section>
     <section class="panel" id="mat-panel">
       <h2>Lesson materials</h2>

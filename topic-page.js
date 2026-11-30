@@ -28,6 +28,17 @@
     document.getElementById("learn-panel").hidden = false;
   }
 
+  if (I.vocab && I.vocab.length) {
+    var dl = document.getElementById("vocab");
+    I.vocab.forEach(function (v) {
+      var d = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = v[0];
+      var dd = document.createElement("dd"); dd.textContent = v[1];
+      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    });
+    document.getElementById("vocab-panel").hidden = false;
+  }
+
   function url(id, type, copy) {
     return "https://docs.google.com/" + (type === "slides" ? "presentation" : "document") + "/d/" + id + (copy ? "/copy" : "/edit?usp=sharing");
   }
