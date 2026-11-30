@@ -69,17 +69,17 @@ window.MATERIALS = {
     guide: "u2t9",
     slides: "17-ErgdTG97AC-GtwScFjwCNRs7kMbebUdeymDqk53jI",
     notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo"
+  },
+  10: {
+    guide: "u2t10",
+    slides: "1VjzyMahX4RGHwvBm21DgJWnMEqcgMZN6Cjnopw6dt3I",
+    notes: "1QHjcW5qTUnYZ1rGbIOrhkc57wOXi39DVyOkhpGmDrsw"
   }
 };
 
 // Older files for topics not rebuilt yet. Not shown on the site; move a topic up into MATERIALS
 // when its new materials are ready and it will appear automatically.
 window.MATERIALS_LATER = {
-  10: {
-    slides: "1KXrZKOf3agYN2_XRiSiLL-bxkON9MGmWk4SdTOhNmxg",
-    notes: "1QHjcW5qTUnYZ1rGbIOrhkc57wOXi39DVyOkhpGmDrsw",
-    assignment: "1yOo8DboNCIgScvdildGxyUm-UZNNQ4w9Xh5yrPXaaMA"
-  },
   11: {
     slides: "1vF76E9gn4YyKhKp8X_uTYoSt3547HAHANcwR_LiMZmo",
     notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng",
@@ -200,7 +200,16 @@ window.TOPIC_INFO = {
     links: [{ label: "Ptable", url: "https://ptable.com/", note: "Check whether an element is a metal or nonmetal" }],
     verse: "Colossians 1:17: He is before all things, and in him all things hold together."
   },
-  10: { about: "Some compounds form when atoms trade electrons. This topic is about modeling and naming ionic compounds." },
+  10: {
+    about: "When a metal hands electrons to a nonmetal, the ions don't just pair up. Millions of them stack into a crystal. This topic is about writing formulas for ionic compounds, naming them, and explaining their properties.",
+    learn: ["Ionic compounds form a crystal lattice: a repeating 3D pattern where each ion is surrounded by ions of the opposite charge.",
+      "Criss-cross method: each ion's charge number becomes the other ion's subscript. Reduce to the lowest ratio (Mg₂O₂ → MgO) and drop any 1s.",
+      "Naming: the metal (cation) name first, then the nonmetal (anion) name ending in -ide. Subscripts never go in the name (CaCl₂ is calcium chloride).",
+      "Polyatomic ions are groups of bonded atoms with one charge, like nitrate (NO₃⁻), sulfate (SO₄²⁻), and phosphate (PO₄³⁻).",
+      "Properties: high melting points, hard and brittle, and they conduct electricity when dissolved in water but not as solids."],
+    links: [{ label: "Ptable", url: "https://ptable.com/", note: "Find metals, nonmetals, and common ion charges" }],
+    verse: "Revelation 4:11: You are worthy, our Lord and God, to receive glory and honor and power, for you created all things."
+  },
   11: { about: "Other compounds form when atoms share electrons. This topic is about modeling and naming covalent compounds." },
   12: { about: "Scientists use models to show how atoms fit together. This topic is about building and reading molecular models." },
   13: { about: "Matter is never created or destroyed in ordinary changes. This topic is about the conservation of matter." },
