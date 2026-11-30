@@ -156,7 +156,8 @@ window.TOPIC_INFO = {
       "The mass number is protons plus neutrons, and it is always a whole number.",
       "Neutrons = mass number − atomic number.",
       "The atomic mass on the periodic table is a decimal because it averages an element's isotopes."],
-    links: [{ label: "PhET: Isotopes and Atomic Mass", url: "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html", note: "Build isotopes and mix them" }],
+    links: [{ label: "PhET: Isotopes and Atomic Mass", url: "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html", note: "Build isotopes and mix them" },
+            { label: "Ptable", url: "https://ptable.com/", note: "Periodic table for Element Detective" }],
     verse: "Psalm 111:2: Great are the works of the LORD."
   },
   6: {
@@ -165,7 +166,8 @@ window.TOPIC_INFO = {
       "An ion forms when an atom gains or loses electrons. The protons never change.",
       "Cations lost electrons and are positive (Na⁺); anions gained electrons and are negative (Cl⁻).",
       "Ion notation shows the charge: Ca²⁺ lost 2 electrons, O²⁻ gained 2."],
-    links: [{ label: "PhET: Build an Atom", url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html", note: "Add and remove electrons to make ions" }],
+    links: [{ label: "PhET: Build an Atom", url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html", note: "For the PhET: Ions worksheet" },
+            { label: "PhET: Isotopes and Atomic Mass", url: "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html", note: "For the PhET: Isotopes worksheet" }],
     verse: "Psalm 147:4: He determines the number of the stars and calls them each by name."
   },
   7: {
