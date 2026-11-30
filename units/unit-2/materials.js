@@ -68,7 +68,10 @@ window.MATERIALS = {
   9: {
     guide: "u2t9",
     slides: "17-ErgdTG97AC-GtwScFjwCNRs7kMbebUdeymDqk53jI",
-    notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo"
+    notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo",
+    extras: [
+      { label: "Group Day Instructions", id: "1GDUKQTkacOSd9gQv-8hS8jfyy2Ymzupi3itfwla0NpU", type: "doc", copy: false }
+    ]
   },
   10: {
     guide: "u2t10",
