@@ -8,6 +8,8 @@
 //   guide:      activity guide key from the Science Assignment Registry (u2t8). The button opens the
 //               student's own copy through the Science Assignments script.
 //   extras:     more files for that topic: { label, id, type: "doc" | "slides", copy: true/false }
+//   steps:      optional. Shows the materials as numbered steps, in this order:
+//               { item: "notes" | "slides" | "guide" | "assignment" | an extra's label, title, do }
 // A topic's materials show on its page as soon as they are listed here.
 
 window.MATERIALS = {
@@ -71,6 +73,12 @@ window.MATERIALS = {
     notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo",
     extras: [
       { label: "Group Day Instructions", id: "1GDUKQTkacOSd9gQv-8hS8jfyy2Ymzupi3itfwla0NpU", type: "doc", copy: false }
+    ],
+    steps: [
+      { item: "Group Day Instructions", title: "Read the group instructions", do: "Start here. Read them with your group and pick your jobs." },
+      { item: "notes", title: "Make your copy of the notes", do: "Click once to make your own copy. You fill it in during step 3." },
+      { item: "slides", title: "Go through the slideshow", do: "Learn the notes together. The highlighted words are your blanks." },
+      { item: "guide", title: "Do the activity guide", do: "After your notes are filled in. Everyone gets their own copy." }
     ]
   },
   10: {

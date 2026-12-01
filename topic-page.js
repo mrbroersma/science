@@ -51,14 +51,44 @@
     return a;
   }
   var mat = document.getElementById("materials");
-  if (M.notes || M.slides || M.guide || M.assignment || M.extras) {
+  // Every material this topic has, keyed so a steps list can refer to it:
+  // notes, slides, guide, assignment, or an extra's label.
+  var items = [];
+  if (M.notes) items.push({ key: "notes", el: btn("notes", "📝", "Notes", url(M.notes, "doc", true), "Class notes (make a copy)") });
+  if (M.slides) items.push({ key: "slides", el: btn("slides", "📽", "Slideshow", url(M.slides, "slides", false), "Look back at the notes") });
+  if (M.guide && window.SCRIPT_URL) items.push({ key: "guide", el: btn("guide", "🔬", "Activity Guide", window.SCRIPT_URL + "?a=" + encodeURIComponent(M.guide), "Open my copy") });
+  if (M.assignment) items.push({ key: "assignment", el: btn("assign", "✅", "Assignment", url(M.assignment, "doc", true), "Make a copy") });
+  (M.extras || []).forEach(function (x) { items.push({ key: x.label, el: btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View") }); });
+
+  if (M.steps && M.steps.length) {
+    // Numbered "do these in order" list. Anything not in the steps is listed underneath.
+    var used = {};
+    var ol = document.createElement("ol");
+    ol.className = "steps";
+    M.steps.forEach(function (st) {
+      var it = items.filter(function (x) { return x.key === st.item; })[0];
+      if (!it) return;
+      used[it.key] = true;
+      var li = document.createElement("li");
+      var txt = document.createElement("div"); txt.className = "step-do";
+      var h = document.createElement("strong"); h.textContent = st.title || it.el.querySelector(".lb").textContent;
+      var p = document.createElement("span"); p.textContent = st.do || "";
+      txt.appendChild(h); txt.appendChild(p);
+      li.appendChild(txt); li.appendChild(it.el);
+      ol.appendChild(li);
+    });
+    mat.appendChild(ol);
+    var rest = items.filter(function (x) { return !used[x.key]; });
+    if (rest.length) {
+      var more = document.createElement("p"); more.className = "steps-more"; more.textContent = "Also for this topic";
+      var w2 = document.createElement("div"); w2.className = "mbtns";
+      rest.forEach(function (x) { w2.appendChild(x.el); });
+      mat.appendChild(more); mat.appendChild(w2);
+    }
+  } else if (items.length) {
     var wrap = document.createElement("div");
     wrap.className = "mbtns big";
-    if (M.notes) wrap.appendChild(btn("notes", "📝", "Notes", url(M.notes, "doc", true), "Class notes (make a copy)"));
-    if (M.slides) wrap.appendChild(btn("slides", "📽", "Slideshow", url(M.slides, "slides", false), "Look back at the notes"));
-    if (M.guide && window.SCRIPT_URL) wrap.appendChild(btn("guide", "🔬", "Activity Guide", window.SCRIPT_URL + "?a=" + encodeURIComponent(M.guide), "Open my copy"));
-    if (M.assignment) wrap.appendChild(btn("assign", "✅", "Assignment", url(M.assignment, "doc", true), "Make a copy"));
-    (M.extras || []).forEach(function (x) { wrap.appendChild(btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View")); });
+    items.forEach(function (x) { wrap.appendChild(x.el); });
     mat.appendChild(wrap);
   } else {
     mat.innerHTML = '<p class="tlater">Materials will be posted here.</p>';

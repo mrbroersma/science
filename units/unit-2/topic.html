@@ -12,6 +12,15 @@
     .vocab div { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--blue)); border-radius: 8px; padding: 10px 14px; }
     .vocab dt { font-family: var(--head); font-weight: 700; color: var(--cd, var(--navy)); font-size: 1.05rem; }
     .vocab dd { margin: 2px 0 0; font-size: .95rem; color: #3A475C; line-height: 1.4; }
+    /* Numbered "do these in order" materials */
+    .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .steps li::before { content: counter(step); width: 40px; height: 40px; border-radius: 50%; background: var(--cd, var(--navy)); color: #fff; font-family: var(--head); font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; }
+    .step-do strong { display: block; font-family: var(--head); font-size: 1.1rem; color: var(--cd, var(--navy)); }
+    .step-do span { display: block; font-size: .95rem; color: #3A475C; line-height: 1.4; }
+    .steps .mbtn { min-width: 190px; }
+    .steps-more { margin: 18px 0 8px; font-weight: 700; color: var(--muted); font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
+    @media (max-width: 640px) { .steps li { grid-template-columns: 40px 1fr; } .steps .mbtn { grid-column: 1 / -1; min-width: 0; } }
   </style>
 </head>
 <body data-unit="2">
