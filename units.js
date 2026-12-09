@@ -6,6 +6,34 @@
 // Leave it '' until the script is deployed; the buttons then say "Coming soon".
 window.SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbwYmyL8VY6sXjPxQB0F2OoJ39diAmjGoG86N9KsKs2f9-UTX6y47yffadK0y_T2y8p4/exec';
 
+// TEACHER PREVIEW — open any page with ?preview on the end (science.dmcsemail.org/?preview) to turn it on or
+// off for this Chromebook. While it's on, Activity Guide buttons open the master guide instead of making a copy
+// (the script checks that it's the teacher), and every page shows a note saying preview is on.
+(function () {
+  var on = false;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("preview")) {
+      if (localStorage.getItem("sciPreview") === "1") localStorage.removeItem("sciPreview");
+      else localStorage.setItem("sciPreview", "1");
+      q.delete("preview");   // so a reload doesn't flip it back
+      history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    }
+    on = localStorage.getItem("sciPreview") === "1";
+  } catch (e) {}
+  window.SCI_PREVIEW = on;
+  if (!on) return;
+  document.addEventListener("DOMContentLoaded", function () {
+    var main = document.querySelector("main") || document.body;
+    var note = document.createElement("div");
+    note.className = "panel";
+    note.style.cssText = "background:#E3EDF8;border-left:5px solid #1565C0";
+    var off = location.pathname + (location.search ? location.search + "&" : "?") + "preview";
+    note.innerHTML = 'Preview mode is on for this Chromebook: Activity Guide buttons open the master guide instead of making a copy. <a href="' + off + '">Turn it off</a>';
+    main.insertBefore(note, main.firstChild);
+  });
+})();
+
 window.SUBJECTS = {
   inquiry:  { name: "Engineering & Inquiry", color: "#1565C0", dark: "#0D2B5E" },
   physical: { name: "Physical Science",      color: "#B71C1C", dark: "#8B0000" },
