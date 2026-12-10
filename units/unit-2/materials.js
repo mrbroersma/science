@@ -85,17 +85,17 @@ window.MATERIALS = {
     guide: "u2t10",
     slides: "1VjzyMahX4RGHwvBm21DgJWnMEqcgMZN6Cjnopw6dt3I",
     notes: "1QHjcW5qTUnYZ1rGbIOrhkc57wOXi39DVyOkhpGmDrsw"
+  },
+  11: {
+    guide: "u2t11",
+    slides: "1vF76E9gn4YyKhKp8X_uTYoSt3547HAHANcwR_LiMZmo",
+    notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng"
   }
 };
 
 // Older files for topics not rebuilt yet. Not shown on the site; move a topic up into MATERIALS
 // when its new materials are ready and it will appear automatically.
 window.MATERIALS_LATER = {
-  11: {
-    slides: "1vF76E9gn4YyKhKp8X_uTYoSt3547HAHANcwR_LiMZmo",
-    notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng",
-    assignment: "100rOawj6VS1UzdH-jH7B15S-AKkYe59RmnqWSGDFOfs"
-  },
   12: {
     slides: "1hwD7I3stDGu-au-ng4ttZy6LQI_cgZUWJfzJeTWQbiA",
     notes: "1QOUtJW_U1zxjg2U9ugJ3h2h86DDQmBuHKuCm_55Mq2U",
@@ -276,7 +276,19 @@ window.TOPIC_INFO = {
             ["Conductivity", "The ability of dissolved ionic compounds to carry electric current"]],
     verse: "Revelation 4:11: You are worthy, our Lord and God, to receive glory and honor and power, for you created all things."
   },
-  11: { about: "Other compounds form when atoms share electrons. This topic is about modeling and naming covalent compounds." },
+  11: {
+    about: "Other compounds form when atoms share electrons. This topic is about modeling and naming covalent compounds.",
+    learn: ["Two nonmetals bond by sharing electrons. Atoms can share 1, 2 or 3 pairs: a single, double or triple bond.",
+      "More shared pairs make a stronger, shorter bond. The triple bond in N₂ is the strongest.",
+      "A Lewis dot structure shows an atom's valence electrons as dots, and the shared pairs between bonded atoms.",
+      "Covalent names use prefixes (mono-, di-, tri-, tetra-, penta-, hexa-) to tell how many atoms, like CO (carbon monoxide) and CO₂ (carbon dioxide).",
+      "Covalent compounds have low melting points and are often gases or liquids at room temperature."],
+    vocab: [["Single bond", "A bond formed by sharing one pair of electrons"],
+            ["Double bond", "A bond formed by sharing two pairs of electrons"],
+            ["Triple bond", "A bond formed by sharing three pairs of electrons"],
+            ["Lewis dot structure", "A diagram showing valence electrons as dots around an atom's symbol"],
+            ["Prefix naming system", "A prefix-based system for naming covalent compounds"]]
+  },
   12: { about: "Scientists use models to show how atoms fit together. This topic is about building and reading molecular models." },
   13: { about: "Matter is never created or destroyed in ordinary changes. This topic is about the conservation of matter." },
   14: { about: "A review of everything in Unit 2 to get ready for the unit assessment." },
