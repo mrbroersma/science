@@ -28,41 +28,35 @@
   var soon = document.getElementById("soon");
   if (soon && hasMaterials) soon.textContent = "Click a topic to see what it's about and get its notes, slideshow, and activity guide.";
   var tp = document.getElementById("topics");
-  tp.className = hasMaterials ? "topic-grid" : "topic-list";
+  tp.className = "unit-list";
   var goals = window.TOPIC_TARGETS || {};
   u.topics.forEach(function (x, i) {
     var num = i + 1;
     var isEnd = /^Unit (Review|Assessment)$/.test(x);
     var li = document.createElement("li");
-    if (!hasMaterials) {
-      li.innerHTML = '<span class="n"></span>';
-      li.firstChild.textContent = isEnd ? "Wrap-up" : "Topic " + num;
-      li.appendChild(document.createTextNode(x));
-      tp.appendChild(li);
-      return;
-    }
-    li.className = "tcard-li";
-    var card = document.createElement("a");
-    card.className = "tcard";
-    card.href = "topic.html?t=" + num;
+    var card = document.createElement(hasMaterials ? "a" : "span");
+    if (hasMaterials) card.href = "topic.html?t=" + num; else card.className = "off";
     var label = document.createElement("span");
     label.className = "n";
-    label.textContent = isEnd ? "Wrap-up" : "Topic " + num;
+    label.textContent = isEnd ? "★" : num;
     card.appendChild(label);
-    var name = document.createElement("h3");
-    name.className = "tname";
+    var tx = document.createElement("span");
+    tx.className = "t";
+    var name = document.createElement("b");
     name.textContent = x;
-    card.appendChild(name);
+    tx.appendChild(name);
     var goal = goals[num];
     if (goal && x !== "Unit Assessment") {
-      var g = document.createElement("p");
-      g.className = "tgoal";
+      var g = document.createElement("span");
+      g.className = "small";
       g.textContent = goal + ".";
-      card.appendChild(g);
+      tx.appendChild(g);
     }
+    card.appendChild(tx);
     var go = document.createElement("span");
-    go.className = "tgo";
-    go.textContent = "Open topic →";
+    go.className = "go";
+    go.setAttribute("aria-hidden", "true");
+    go.textContent = hasMaterials ? "→" : "";
     card.appendChild(go);
     li.appendChild(card);
     tp.appendChild(li);

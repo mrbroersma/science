@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>8th Grade Science · DeMotte Christian School</title>
   <meta name="description" content="8th Grade Science at DeMotte Christian School — exploring God's creation through scientific inquiry.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -27,19 +28,8 @@
       </div>
     </div>
 
-    <section class="year" aria-labelledby="year-h">
-      <div class="section-head">
-        <h2 id="year-h">The Year at a Glance</h2>
-        <ul class="legend" id="legend"></ul>
-      </div>
-      <div class="timeline" id="timeline" role="list"></div>
-      <div class="timeline-scale" aria-hidden="true"><span>Week 1</span><span>Week 18</span><span>Week 36</span></div>
-    </section>
-
-    <section aria-labelledby="units-h">
-      <h2 id="units-h">Units</h2>
-      <div class="unit-grid" id="units"></div>
-    </section>
+    <h2 id="units-h">Units</h2>
+    <ul class="unit-list" id="units"></ul>
   </main>
 
   <footer class="site-footer">
@@ -53,37 +43,14 @@
       function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
       function weekSpan(w) { var m = w.match(/(\d+)\D+(\d+)/); return m ? (+m[2] - +m[1] + 1) : 1; }
 
-      // Legend
-      document.getElementById("legend").innerHTML = Object.keys(S).map(function (k) {
-        return '<li><span class="dot" style="background:' + S[k].color + '"></span>' + esc(S[k].name) + '</li>';
-      }).join("");
-
-      // Timeline (widths proportional to weeks)
-      document.getElementById("timeline").innerHTML = U.map(function (u) {
-        var s = S[u.subject];
-        return '<a role="listitem" class="seg" href="units/' + u.slug + '/" style="flex:' + weekSpan(u.weeks) +
-          ';background:' + s.color + '" title="Unit ' + u.num + ': ' + esc(u.title) + ' (' + u.weeks + ')">' +
-          '<span>U' + u.num + '</span></a>';
-      }).join("");
-
-      // Unit cards
+      // One row per unit, like cs.dmcsemail.org
       document.getElementById("units").innerHTML = U.map(function (u) {
         var s = S[u.subject];
-        var faith = u.targets[u.targets.length - 1];
-        var lessons = u.topics.length;
-        return '<a class="unit-card" href="units/' + u.slug + '/" style="--c:' + s.color + ';--cd:' + s.dark + '">' +
-          '<div class="card-top">' +
-            '<span class="unit-num">Unit ' + u.num + '</span>' +
-            '<span class="subject">' + esc(s.name) + '</span>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<h3>' + esc(u.title) + '</h3>' +
-            '<p class="meta">' + u.weeks + ' · ' + lessons + ' topics</p>' +
-            '<p class="faith"><span aria-hidden="true">✝</span> ' + esc(faith) + '</p>' +
-            '<ul class="chips">' + u.standards.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
-            '<span class="open">Open unit <span aria-hidden="true">→</span></span>' +
-          '</div>' +
-        '</a>';
+        return '<li><a href="units/' + u.slug + '/" style="--c:' + s.color + '">' +
+          '<span class="n">' + u.num + '</span>' +
+          '<span class="t"><b>Unit ' + u.num + ': ' + esc(u.title) + '</b>' +
+          '<span class="small">' + esc(s.name) + ' · ' + esc(u.weeks) + '</span></span>' +
+          '<span class="go" aria-hidden="true">→</span></a></li>';
       }).join("");
     })();
   </script>
