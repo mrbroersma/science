@@ -88,7 +88,7 @@ window.MATERIALS = {
   },
   11: {
     guide: "u2t11",
-    slides: "1vF76E9gn4YyKhKp8X_uTYoSt3547HAHANcwR_LiMZmo",
+    slides: "1yVyimAeinXnyBiZiKJOXAbFegSEfOC4Wh8SEiT1UFcU",
     notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng",
     // Self-guided order (works on a sub day): notes first, then the activity guide.
     steps: [
