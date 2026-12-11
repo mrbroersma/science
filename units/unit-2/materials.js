@@ -89,7 +89,13 @@ window.MATERIALS = {
   11: {
     guide: "u2t11",
     slides: "1vF76E9gn4YyKhKp8X_uTYoSt3547HAHANcwR_LiMZmo",
-    notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng"
+    notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng",
+    // Self-guided order (works on a sub day): notes first, then the activity guide.
+    steps: [
+      { item: "notes", title: "Make your copy of the notes", do: "Click once to make your own copy. Keep it open. You fill it in during step 2." },
+      { item: "slides", title: "Go through the slideshow and fill in your notes", do: "Read every slide in order. When a slide has the words for a blank, type them into your notes. Finish all of your notes before step 3." },
+      { item: "guide", title: "Do the activity guide", do: "Open your own copy. Keep your notes and a periodic table open while you work. It saves by itself, so there is nothing to turn in." }
+    ]
   }
 };
 
