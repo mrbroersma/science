@@ -144,7 +144,7 @@ h2 { font-family: var(--head); color: var(--navy); font-size: 1.6rem; margin: 0 
 .nav-name { font-family: var(--head); color: var(--cd); font-weight: 700; }
 
 /* Homepage header (matches the CFDA site) */
-header.top { background: #0B1F44; color: #fff; border-bottom: 4px solid var(--gold); }
+header.top { background: #0B1F44; color: #fff; border-bottom: 4px solid #0048B0; }
 header.top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; min-height: 56px; }
 header.top .logo { display: block; flex: 0 0 auto; }
 header.top .logo img { height: 40px; width: auto; display: block; }
@@ -154,7 +154,7 @@ nav.crumbs a { color: #fff; text-decoration: none; font-weight: 700; }
 nav.crumbs [aria-current] { color: #fff; font-weight: 700; letter-spacing: .02em; }
 main.home-main { padding-top: 24px; }
 .hero-home { background: linear-gradient(135deg, #0B1F44 0%, #123a7a 60%, #1565C0 100%); color: #fff; border-radius: 16px; padding: 28px; margin-bottom: 24px;
-  display: flex; align-items: center; gap: 28px; flex-wrap: wrap; border-bottom: 5px solid var(--gold); }
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 .hero-home img { width: 260px; max-width: 100%; height: auto; }
 .hero-home .words { flex: 1; min-width: 240px; }
 .hero-eyebrow { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,.8); }
@@ -165,7 +165,7 @@ main.home-main { padding-top: 24px; }
 
 /* Unit and topic page header card (same top bar as the homepage) */
 main.sub-main { padding-top: 24px; }
-.hero-unit { background: linear-gradient(135deg, var(--cd, #0B1F44) 0%, var(--c, #1565C0) 100%); color: #fff; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; border-bottom: 5px solid var(--gold); }
+.hero-unit { background: linear-gradient(135deg, var(--cd, #0B1F44) 0%, var(--c, #1565C0) 100%); color: #fff; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; }
 .hero-unit h1 { font-family: var(--head); font-size: clamp(26px, 4.5vw, 38px); line-height: 1.12; margin: 0 0 8px; color: #fff; }
 .hero-unit .q { margin: 0; font-size: 17px; opacity: .95; }
 .hero-unit .q:empty { display: none; }
