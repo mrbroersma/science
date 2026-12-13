@@ -144,14 +144,15 @@ h2 { font-family: var(--head); color: var(--navy); font-size: 1.6rem; margin: 0 
 .nav-name { font-family: var(--head); color: var(--cd); font-weight: 700; }
 
 /* Homepage header (matches the CFDA site) */
-header.top { background: #0B1F44; color: #fff; border-bottom: 4px solid #0048B0; }
-header.top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; min-height: 56px; }
+/* The site header and class toolbar from bro.dmcsemail.org sit above this bar; it only holds the breadcrumbs. */
+header.top { background: #E6EEF9; color: #021F55; border-bottom: 1px solid #dfe2ea; }
+header.top .in { max-width: 1120px; margin: 0 auto; padding: 6px 16px; display: flex; align-items: center; gap: 18px; min-height: 44px; }
 header.top .logo { display: block; flex: 0 0 auto; }
 header.top .logo img { height: 40px; width: auto; display: block; }
 nav.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; font-family: var(--head); font-size: 16px; }
 nav.crumbs li + li::before { content: "›"; margin: 0 10px; opacity: .6; font-size: 18px; }
-nav.crumbs a { color: #fff; text-decoration: none; font-weight: 700; }
-nav.crumbs [aria-current] { color: #fff; font-weight: 700; letter-spacing: .02em; }
+nav.crumbs a { color: #021F55; text-decoration: none; font-weight: 700; }
+nav.crumbs [aria-current] { color: #021F55; font-weight: 700; letter-spacing: .02em; }
 main.home-main { padding-top: 24px; }
 .hero-home { background: linear-gradient(135deg, #0B1F44 0%, #123a7a 60%, #1565C0 100%); color: #fff; border-radius: 16px; padding: 28px; margin-bottom: 24px;
   display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
