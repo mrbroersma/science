@@ -87,7 +87,7 @@ window.MATERIALS = {
     notes: "1QHjcW5qTUnYZ1rGbIOrhkc57wOXi39DVyOkhpGmDrsw"
   },
   11: {
-    guide: "u2t11",
+    guide: "sci8-u2-t11", newScript: true,   // moved to the new system 2026-12-13 (old key u2t11)
     slides: "1yVyimAeinXnyBiZiKJOXAbFegSEfOC4Wh8SEiT1UFcU",
     notes: "1L-IbnGyA1mlOsMWLqOZnjXBbZFhEoSiWlctc4mph8Ng",
     // Self-guided order (works on a sub day): notes first, then the activity guide.

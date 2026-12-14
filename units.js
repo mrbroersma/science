@@ -6,6 +6,10 @@
 // Leave it '' until the script is deployed; the buttons then say "Coming soon".
 window.SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbwYmyL8VY6sXjPxQB0F2OoJ39diAmjGoG86N9KsKs2f9-UTX6y47yffadK0y_T2y8p4/exec';
 
+// The new assignment system ("All My Classes" script). A topic whose materials say newScript: true
+// opens its guide here instead, using the new registry's key (like sci8-u2-t11). Moved one topic at a time.
+window.NEW_SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
+
 // TEACHER PREVIEW — open any page with ?preview on the end (science.dmcsemail.org/?preview) to turn it on or
 // off for this Chromebook. While it's on, Activity Guide buttons open the master guide instead of making a copy
 // (the script checks that it's the teacher), and every page shows a note saying preview is on.

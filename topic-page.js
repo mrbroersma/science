@@ -56,7 +56,8 @@
   var items = [];
   if (M.notes) items.push({ key: "notes", el: btn("notes", "📝", "Notes", url(M.notes, "doc", true), "Class notes (make a copy)") });
   if (M.slides) items.push({ key: "slides", el: btn("slides", "📽", "Slideshow", url(M.slides, "slides", false), "Look back at the notes") });
-  if (M.guide && window.SCRIPT_URL) items.push({ key: "guide", el: btn("guide", "🔬", "Activity Guide", window.SCRIPT_URL + "?a=" + encodeURIComponent(M.guide) + (window.SCI_PREVIEW ? "&preview=1" : ""), window.SCI_PREVIEW ? "Open the master (preview)" : "Open my copy") });
+  var guideScript = M.newScript ? window.NEW_SCRIPT_URL : window.SCRIPT_URL;
+  if (M.guide && guideScript) items.push({ key: "guide", el: btn("guide", "🔬", "Activity Guide", guideScript + "?a=" + encodeURIComponent(M.guide) + (window.SCI_PREVIEW ? "&preview=1" : ""), window.SCI_PREVIEW ? "Open the master (preview)" : "Open my copy") });
   if (M.assignment) items.push({ key: "assignment", el: btn("assign", "✅", "Assignment", url(M.assignment, "doc", true), "Make a copy") });
   (M.extras || []).forEach(function (x) { items.push({ key: x.label, el: btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View") }); });
 
