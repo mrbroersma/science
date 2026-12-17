@@ -96,6 +96,14 @@ window.MATERIALS = {
       { item: "slides", title: "Go through the slideshow and fill in your notes", do: "Read every slide in order. When a slide has the words for a blank, type them into your notes. Finish all of your notes before step 3." },
       { item: "guide", title: "Do the activity guide", do: "Open your own copy. Keep your notes and a periodic table open while you work. It saves by itself, so there is nothing to turn in." }
     ]
+  },
+  15: {
+    // Unit 2 Test: a Google Form quiz assigned in Classroom (2026-12-17). Each class has its own assignment.
+    classroomTitle: "Take the Unit 2 Test",
+    classroom: [
+      { label: "8A", url: "https://classroom.google.com/c/ODcyMzUyMzY1MDU0/a/ODk0NDAxMTYwMzA0/details" },
+      { label: "8B", url: "https://classroom.google.com/c/ODU1ODM2ODc2Mjg2/a/ODk0NDAxMzUxMTQ1/details" }
+    ]
   }
 };
 

@@ -59,6 +59,8 @@
   var guideScript = M.newScript ? window.NEW_SCRIPT_URL : window.SCRIPT_URL;
   if (M.guide && guideScript) items.push({ key: "guide", el: btn("guide", "🔬", "Activity Guide", guideScript + "?a=" + encodeURIComponent(M.guide) + (window.SCI_PREVIEW ? "&preview=1" : ""), window.SCI_PREVIEW ? "Open the master (preview)" : "Open my copy") });
   if (M.assignment) items.push({ key: "assignment", el: btn("assign", "✅", "Assignment", url(M.assignment, "doc", true), "Make a copy") });
+  // Classroom assignments (unit tests): one button per class, e.g. { label: "8A", url: "https://classroom.google.com/..." }
+  (M.classroom || []).forEach(function (x) { items.push({ key: "classroom-" + x.label, el: btn("classroom", "🏫", x.label + " — " + (M.classroomTitle || "Take the test"), x.url, "Opens in Google Classroom") }); });
   (M.extras || []).forEach(function (x) { items.push({ key: x.label, el: btn("extra", "📎", x.label, url(x.id, x.type, x.copy), x.copy ? "Make a copy" : "View") }); });
 
   if (M.steps && M.steps.length) {
