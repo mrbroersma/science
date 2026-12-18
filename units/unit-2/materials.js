@@ -63,12 +63,12 @@ window.MATERIALS = {
     ]
   },
   8: {
-    guide: "u2t8",
+    guide: "sci8-u2-t8", newScript: true,   // moved to the new system 2026-12-18 (old key u2t8)
     slides: "13u-X3m0_wRnS-fTdC5RxiLnIVVZmpIxzqYpCnfj2rr0",
     notes: "1RBuAbGwSilQd6lgNTd6REi18wwmLIXTevdSml4uLPwo"
   },
   9: {
-    guide: "u2t9",
+    guide: "sci8-u2-t9", newScript: true,   // moved 2026-12-18 (old key u2t9)
     slides: "17-ErgdTG97AC-GtwScFjwCNRs7kMbebUdeymDqk53jI",
     notes: "1kJR8qLRJyUHRWXMmYJTcQD0fUQrSbegYuVh9ZrtKKuo",
     extras: [
@@ -82,7 +82,7 @@ window.MATERIALS = {
     ]
   },
   10: {
-    guide: "u2t10",
+    guide: "sci8-u2-t10", newScript: true,   // moved 2026-12-18 (old key u2t10)
     slides: "1VjzyMahX4RGHwvBm21DgJWnMEqcgMZN6Cjnopw6dt3I",
     notes: "1QHjcW5qTUnYZ1rGbIOrhkc57wOXi39DVyOkhpGmDrsw"
   },
