@@ -1,60 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>8th Grade Science · DeMotte Christian School</title>
-  <meta name="description" content="8th Grade Science at DeMotte Christian School — exploring God's creation through scientific inquiry.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8th Grade Science has moved · bro.dmcsemail.org/science</title>
+<!-- science.dmcsemail.org moved to bro.dmcsemail.org/science/ (2026-12-18). Keeps the page:
+     /units/unit-2/topic.html?t=8 goes to bro.dmcsemail.org/science/units/unit-2/topic.html?t=8. -->
+<script>location.replace('https://bro.dmcsemail.org/science' + location.pathname + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://bro.dmcsemail.org/science/"></noscript>
 </head>
-<body>
-  <!-- Mr. Broersma's header and class toolbar, shared with bro.dmcsemail.org -->
-  <script src="https://bro.dmcsemail.org/menu.js"></script>
-  <script src="https://bro.dmcsemail.org/shared/site.js" data-header="compact" data-here="sci8"></script>
-  <header class="top">
-    <div class="in">
-      <nav class="crumbs" aria-label="You are here"><ol><li><span aria-current="page">8th Grade Science</span></li></ol></nav>
-    </div>
-  </header>
-
-  <main class="wrap home-main">
-    <div class="hero-home">
-      <img src="logo-ms-white.svg" alt="DeMotte Christian Middle School">
-      <div class="words">
-        <p class="hero-eyebrow">DeMotte Christian School · 2026–2027</p>
-        <h1>8th Grade Science</h1>
-        <p class="q">Exploring God's Creation Through Scientific Inquiry. Pick your unit, then the topic we're on.</p>
-        <p class="hero-verse">“The heavens declare the glory of God; the skies proclaim the work of his hands.” Psalm 19:1</p>
-      </div>
-    </div>
-
-    <h2 id="units-h">Units</h2>
-    <ul class="unit-list" id="units"></ul>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">DeMotte Christian School • 8th Grade Science • Aligned to the Indiana Academic Standards</div>
-  </footer>
-
-  <script src="units.js"></script>
-  <script>
-    (function () {
-      var S = window.SUBJECTS, U = window.UNITS;
-      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-      function weekSpan(w) { var m = w.match(/(\d+)\D+(\d+)/); return m ? (+m[2] - +m[1] + 1) : 1; }
-
-      // One row per unit, like cs.dmcsemail.org
-      document.getElementById("units").innerHTML = U.map(function (u) {
-        var s = S[u.subject];
-        return '<li><a href="units/' + u.slug + '/" style="--c:' + s.color + '">' +
-          '<span class="n">' + u.num + '</span>' +
-          '<span class="t"><b>Unit ' + u.num + ': ' + esc(u.title) + '</b>' +
-          '<span class="small">' + esc(s.name) + ' · ' + esc(u.weeks) + '</span></span>' +
-          '<span class="go" aria-hidden="true">→</span></a></li>';
-      }).join("");
-    })();
-  </script>
+<body style="font-family:Arial,sans-serif;padding:24px">
+<p>8th Grade Science has moved to <a href="https://bro.dmcsemail.org/science/">bro.dmcsemail.org/science</a>.</p>
 </body>
 </html>
